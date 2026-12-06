@@ -1,0 +1,29 @@
+name: Build KPatch-Next Module
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build ZIP
+        run: |
+          mkdir -p out
+          zip -r out/KPatch-Next-$(date +%Y%m%d).zip . \
+            --exclude "*.git*" \
+            --exclude "out/*" \
+            --exclude ".github/*"
+
+      - name: Upload ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: KPatch-Next-Module
+          path: out/*.zip
+          if-no-files-found: error
